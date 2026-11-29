@@ -1,0 +1,18 @@
+# VibeShield
+
+> A skill for AI coding agents that audits vibe-coded (AI-generated) apps for the security mistakes they ship most: exposed secrets, open Supabase/Firebase rules, weak JWT secrets, unsafe payments, wildcard CORS and LLM keys in the browser. Read-only and offline. Gives a verdict, the exact line, and the fix.
+
+## Docs
+- [README](https://github.com/datixai/vibeshield/blob/main/README.md): what it does, install, use, benchmark
+- [SKILL.md](https://github.com/datixai/vibeshield/blob/main/skills/vibe-audit/SKILL.md): the method the agent follows
+- [Check catalog](https://github.com/datixai/vibeshield/blob/main/skills/vibe-audit/references/checks.md): every check with its OWASP/CWE tag
+- [Supabase RLS](https://github.com/datixai/vibeshield/blob/main/skills/vibe-audit/references/supabase-rls.md)
+- [Firebase rules](https://github.com/datixai/vibeshield/blob/main/skills/vibe-audit/references/firebase-rules.md)
+- [Payments](https://github.com/datixai/vibeshield/blob/main/skills/vibe-audit/references/payments.md)
+- [AGENTS.md](https://github.com/datixai/vibeshield/blob/main/AGENTS.md): compact rules for any agent
+
+## Tool
+- [audit.py](https://github.com/datixai/vibeshield/blob/main/skills/vibe-audit/scripts/audit.py): the scanner, Python standard library only. Exit 0 SECURE, 1 HARDENING ADVISED, 2 AT RISK, 3 CRITICAL.
+
+## About
+- [Datix AI](https://datixai.com): the AI and data science company that makes VibeShield

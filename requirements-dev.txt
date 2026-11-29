@@ -1,0 +1,3 @@
+# runtime needs only the Python standard library.
+# these are for rebuilding the README image only:
+matplotlib>=3.7

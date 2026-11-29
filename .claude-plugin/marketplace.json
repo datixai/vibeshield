@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "vibeshield",
+  "description": "Runnable defensive security checks for AI-generated apps.",
+  "owner": {
+    "name": "Datix AI",
+    "url": "https://datixai.com"
+  },
+  "plugins": [
+    {
+      "name": "vibeshield",
+      "description": "Audit a vibe-coded app for the mistakes AI-generated apps ship most: exposed secrets, open database rules, weak credentials, unsafe payments.",
+      "source": "./",
+      "category": "security"
+    }
+  ]
+}
