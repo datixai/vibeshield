@@ -71,4 +71,9 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        code = main()
+    except Exception as exc:  # a crash must not read as a near-clean exit code
+        print(f"error: {exc}", file=sys.stderr)
+        code = 4
+    sys.exit(code)

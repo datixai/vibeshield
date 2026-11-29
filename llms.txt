@@ -9,10 +9,12 @@
 - [Supabase RLS](https://github.com/datixai/vibeshield/blob/main/skills/vibe-audit/references/supabase-rls.md)
 - [Firebase rules](https://github.com/datixai/vibeshield/blob/main/skills/vibe-audit/references/firebase-rules.md)
 - [Payments](https://github.com/datixai/vibeshield/blob/main/skills/vibe-audit/references/payments.md)
+- [Live testing](https://github.com/datixai/vibeshield/blob/main/skills/vibe-audit/references/live-testing.md): the authorized live probe and its safety limits
 - [AGENTS.md](https://github.com/datixai/vibeshield/blob/main/AGENTS.md): compact rules for any agent
 
 ## Tool
-- [audit.py](https://github.com/datixai/vibeshield/blob/main/skills/vibe-audit/scripts/audit.py): the scanner, Python standard library only. Exit 0 SECURE, 1 HARDENING ADVISED, 2 AT RISK, 3 CRITICAL.
+- [audit.py](https://github.com/datixai/vibeshield/blob/main/skills/vibe-audit/scripts/audit.py): the static scanner, Python standard library only. Exit 0 SECURE, 1 HARDENING ADVISED, 2 AT RISK, 3 CRITICAL.
+- [probe.py](https://github.com/datixai/vibeshield/blob/main/skills/vibe-audit/scripts/probe.py): the authorized live probe. Read-only, gated, standard library only.
 
 ## About
 - [Datix AI](https://datixai.com): the AI and data science company that makes VibeShield

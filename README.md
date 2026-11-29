@@ -17,7 +17,8 @@
 
 <p align="center">
   <a href="https://github.com/datixai/vibeshield/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/datixai/vibeshield/test.yml?style=flat-square&label=tests&color=111111" alt="Tests"></a>
-  <img src="https://img.shields.io/badge/benchmark-17%2F17%20caught%2C%200%20false%20alarms-111111?style=flat-square" alt="17 of 17 caught, 0 false alarms">
+  <img src="https://img.shields.io/badge/static-17%2F17%20caught-111111?style=flat-square" alt="17 of 17 static checks caught">
+  <img src="https://img.shields.io/badge/live-5%2F5%20confirmed-111111?style=flat-square" alt="5 of 5 live checks confirmed">
   <img src="https://img.shields.io/badge/dependencies-none-111111?style=flat-square" alt="No dependencies">
   <img src="https://img.shields.io/badge/output-text%20%C2%B7%20JSON%20%C2%B7%20SARIF-111111?style=flat-square" alt="Text, JSON, SARIF">
   <img src="https://img.shields.io/github/license/datixai/vibeshield?style=flat-square&color=111111" alt="MIT license">
@@ -108,15 +109,26 @@ Exit code 0 is SECURE, 1 HARDENING ADVISED, 2 AT RISK, 3 CRITICAL, so `python ..
 
 It tells Supabase's `anon` key (public by design) from the `service_role` key (must stay on the server) by decoding the key's JWT, so that finding is accurate, not a guess. Heuristic checks (CORS, client-trusted price, missing webhook check, client-side auth) are marked "verify by hand".
 
+## Confirm it live (authorized)
+
+The static audit says what looks exposed. The live probe proves it, by reading the running app read-only. "This Supabase table looks open" becomes "I read it with only the public anon key; it returned a row."
+
+```bash
+python skills/vibe-audit/scripts/probe.py --i-am-authorized --supabase-url https://xxx.supabase.co --anon-key <key>
+python skills/vibe-audit/scripts/probe.py --target https://theapp.example.com --i-am-authorized --routes /api/users /api/orders
+```
+
+It confirms Supabase anon-key table access, served secrets (`/.env`, `/.git`, source maps), missing security headers, wildcard CORS with credentials, and unauthenticated endpoints. **It is built to be safe:** off without `--i-am-authorized`, read-only (GET and HEAD only, never writes or deletes), request-capped, and it refuses private, loopback-imitating, link-local and cloud-metadata addresses so it cannot be pointed at an internal service (only `localhost`, for your own machine). Use it only on an app you own or are authorised to test, and confirm the host first. The live benchmark runs against deliberately-vulnerable and hardened localhost servers (5/5 live checks fire, 0 false alarms); no external host is ever contacted. Details and limits: [live-testing.md](skills/vibe-audit/references/live-testing.md).
+
 ## Scope and limits
 
-VibeShield v0.1 is **static analysis of code you own**. It does not probe a running website, and it does not replace a full penetration test or dependency and container scanning; the report lists those under "Not checked". Live checks against a running app (anon-key access, IDOR, auth bypass), behind an authorization gate, are planned for the next version.
+VibeShield's audit is **static analysis of code you own**; the probe adds **authorized, read-only live confirmation**. It does not yet do IDOR or authenticated-session tests, and it does not replace a full penetration test or dependency and container scanning; the reports list those under "Not checked". The live probe never writes, deletes, or attacks.
 
 **Run it only on applications you own or are clearly authorised to test.** It is a defensive tool: it finds and fixes, it does not attack.
 
 ## FAQ
 
-**Does my code leave my machine?** No. The scan is local and makes no network calls. The optional `--gitleaks` pass runs the gitleaks binary locally too.
+**Does my code leave my machine?** The static audit is fully local and makes no network calls. The live probe, only when you run it and pass `--i-am-authorized`, makes read-only requests to the one target you name and nothing else. It never sends your code anywhere.
 
 **Will it change my app?** Not unless you ask. By default it only reads and reports.
 

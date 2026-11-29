@@ -22,3 +22,5 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Benchmark (must catch every planted vuln, zero false alarms)
         run: python benchmark/run_eval.py
+      - name: Live probe benchmark (localhost only, read-only)
+        run: python benchmark/live/run_live_eval.py

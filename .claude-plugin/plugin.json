@@ -1,7 +1,7 @@
 {
   "name": "vibeshield",
-  "version": "0.1.0",
-  "description": "Static security audit for vibe-coded (AI-generated) apps: exposed secrets, open Supabase/Firebase rules, weak JWT secrets, unsafe payments and more, with the exact line and the fix.",
+  "version": "0.2.0",
+  "description": "Security audit for vibe-coded (AI-generated) apps: finds exposed secrets, open Supabase/Firebase rules, weak JWT secrets and unsafe payments statically, and confirms them live against an authorised target. Verdict, exact line, fix.",
   "author": {
     "name": "Datix AI",
     "url": "https://datixai.com"
